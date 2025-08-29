@@ -23,9 +23,12 @@
         <h2 class="brand center" id="title">{{ page.title | upcase }}</h2>
         {% if page.abstract %}<h5 class="center">{{ page.abstract }}</h5>{% endif %}
         {% if page.category %}
-        <img src="{{ site.baseurl }}/assets/img/grunge.png" alt="" class="line tag flip">
-        <p class="right tagline">{{ page.category }}</p>
-        <img src="{{ site.baseurl }}/assets/img/grunge.png" alt="" class="line tag">
+      <div class="post-tagline" role="presentation">
+  <span class="post-tagline__line post-tagline__line--left" aria-hidden="true"></span>
+  <span class="post-tagline__text">{{ page.category }}</span>
+  <span class="post-tagline__line post-tagline__line--right" aria-hidden="true"></span>
+</div>
+
         {% endif %}
         <br>
         <h4 class="center space">{{ site.location | upcase }}</h4>

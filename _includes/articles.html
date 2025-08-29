@@ -1,17 +1,16 @@
-<div class="articles">
-
+<div class="articles" role="list">
   {% for post in site.posts %}
-
-      {% cycle 'add row' : '<div class="row">', nil, nil%}
-      <div class="four columns">
-        <a href="{{ site.baseurl }}{{ post.url }}" class="link">
+    <article class="article" role="listitem">
+      <a href="{{ post.url | relative_url }}" class="link">
         <h3>{{ post.title }}</h3>
         <div class="justify">
-          {% if post.abstract %}{{ post.abstract }}{% else %}{{ post.content | truncatewords:50 | strip_newlines }}{% endif %}
+          {% if post.abstract %}
+            {{ post.abstract }}
+          {% else %}
+            {{ post.content | truncatewords: 50 | strip_newlines }}
+          {% endif %}
         </div>
-        </a>
-      </div>
-      {% cycle 'end row' : nil, nil, '</div>' %}
+      </a>
+    </article>
   {% endfor %}
-  {% cycle 'end row' : nil, '</div>', '</div>', '</div>' %}
 </div>

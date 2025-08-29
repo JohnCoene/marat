@@ -155,3 +155,116 @@ and (min-device-width : 768px)  {
     margin-right:0;
   }
 }
+
+/* --- FORCE 3-COLUMN HOMEPAGE LAYOUT --- */
+.articles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+.articles .row { display: contents; }            /* flatten rows into grid */
+.articles .four.columns,
+.articles .one-third.column {
+  width: auto !important;
+  max-width: none !important;
+  box-sizing: border-box;
+}
+.articles h3 { margin-top: 0; line-height: 1.2; }
+.articles .justify { line-height: 1.6; }
+
+/* responsive */
+@media (max-width: 1200px) {
+  .articles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .articles { grid-template-columns: 1fr; }
+}
+.articles .four.columns,
+.articles .one-third.column {
+  float: none !important;      /* kill Skeleton floats */
+  margin-left: 0 !important;   /* remove the 4% left gutter */
+  width: auto !important;
+  max-width: none !important;
+  box-sizing: border-box;
+}
+
+/* If you used the flex fallback earlier, keep it OR keep the grid—don't use both.
+   For CSS Grid version, make sure rows don't impose margins: */
+.articles .row { display: contents; }
+.container {
+  max-width: 1024px;  /* try 1024; you can also use 960 */
+  margin: 0 auto;
+}
+
+/* Keep 3 columns until the viewport is narrower */
+@media (max-width: 1000px) {   /* was 1200; lower it */
+  .articles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {    /* was 760; a tad lower or keep 760 */
+  .articles { grid-template-columns: 1fr; }
+}
+/* Center the tagline text between the two existing grunge images */
+.tagline-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;                 /* space around the word */
+  margin: 0.75rem 0 1.25rem;
+}
+
+/* Kill the old width/margins for the images within this row and let them stretch */
+.tagline-row .line.tag {
+  flex: 1 1 0;               /* both sides take equal space */
+  height: 8px;               /* adjust thickness to taste */
+  max-height: 10px;
+  object-fit: contain;
+  margin: 0 !important;      /* override .line { margin: 0 auto } */
+  width: auto !important;    /* override .tag { width: 50% / 23% } */
+  display: block;            /* fine in flex once margins are reset */
+}
+
+/* The word itself */
+.tagline-row .tagline-text {
+  font-style: italic;
+  white-space: nowrap;
+  text-align: center;
+}
+/* === Centered tagline for post pages, using the same grunge line image === */
+.post-tagline{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;                 /* space around the word */
+  margin: 0.75rem 0 1.25rem; /* similar spacing to your original */
+}
+
+.post-tagline__text{
+  font-style: italic;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Each side line uses the grunge image as a background */
+.post-tagline__line{
+  flex: 1 1 0;
+  height: 8px;               /* adjust to match your image thickness */
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  background-image: url("../img/grunge.png"); /* path is relative to style.css */
+}
+
+/* Mirror the left line to preserve the original "flip" look */
+.post-tagline__line--left{
+  transform: scaleX(-1);
+  transform-origin: center;
+}
+
+/* Responsive tweaks if you want shorter lines on narrower screens */
+@media (max-width: 1100px){
+  .post-tagline{ gap: 0.75rem; }
+}
+@media (max-width: 800px){
+  .post-tagline{ gap: 0.5rem; }
+}
+author { background: rgba(255,255,255,.9); }
